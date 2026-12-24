@@ -267,9 +267,9 @@ function createPublicationElement(pub, number, options = {}) {
     const citationParts = [
         title ? (titleLink === '#' ? title : `<a class="pub-title" href="${titleLink}">${title}</a>`) : '',
         authorsHtml ? `<span class="pub-authors">${authorsHtml}</span>` : '',
-        showVenue && venue ? `<span class="pub-venue">${venue}</span>` : '',
+        showVenue && venue ? `<span class="pub-venue">${venue}${year ? ` ${year}` : ''}</span>` : '',
         note ? `<span class="pub-note">${note}</span>` : '',
-        showYear && year ? `<span class="pub-year">${year}</span>` : ''
+        showYear && year && !(showVenue && venue) ? `<span class="pub-year">${year}</span>` : ''
     ].filter(Boolean);
 
     div.innerHTML = `
